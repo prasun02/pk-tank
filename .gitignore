@@ -1,23 +1,30 @@
-# dependencies
+# Dependencies
 /node_modules
+/.pnp
+.pnp.*
 
-# Next.js
+# Next.js build outputs
 /.next/
 /out/
-
-# production
 /build
 
-# local environment files
-.env*
+# Local database & runtime data
+/data/
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# Environment files
+.env
+.env.local
+.env.*
 !.env.example
 
-# logs and system files
+# Logs & misc
 npm-debug.log*
 yarn-debug.log*
-yarn-error.log*
+pnpm-debug.log*
 .DS_Store
-
-# TypeScript
 *.tsbuildinfo
 next-env.d.ts

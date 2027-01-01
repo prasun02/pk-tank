@@ -1,11 +1,16 @@
 import type { MetadataRoute } from "next";
-import { getPublicSiteUrl } from "@/lib/site-url";
+import { SITE_CONFIG } from "@/content/site";
 
 export default function robots(): MetadataRoute.Robots {
-  const base = getPublicSiteUrl();
   return {
-    rules: { userAgent: "*", allow: "/" },
-    sitemap: base ? new URL("/sitemap.xml", base).toString() : undefined,
-    host: base?.origin,
+    rules: [
+      {
+        userAgent: "*",
+        allow: "/",
+        disallow: ["/admin", "/admin/*", "/api/*"],
+      },
+    ],
+    sitemap: `${SITE_CONFIG.primarySiteUrl}/sitemap.xml`,
+    host: SITE_CONFIG.primarySiteUrl,
   };
 }

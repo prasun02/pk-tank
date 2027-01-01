@@ -1,98 +1,188 @@
+import { publicPageMetadata } from "@/lib/seo";
 import Link from "next/link";
-import { ArrowRight, Check, CircleAlert, ShieldCheck } from "lucide-react";
-import { CtaBand } from "@/components/cta-band";
-import { PageHero } from "@/components/page-hero";
-import { SectionHeading } from "@/components/section-heading";
-import { ServiceGrid } from "@/components/services/service-grid";
-import { serviceIcons } from "@/components/services/service-icons";
-import { allServices, problems } from "@/data/site-content";
-import { pageMetadata } from "@/lib/metadata";
+import type { Metadata } from "next";
+import {
+  ArrowRight,
+  CheckCircle2,
+  Headphones,
+  Workflow,
+  Globe,
+  Cpu,
+} from "lucide-react";
+import { SERVICES } from "@/content/services";
+import { WorkflowDiagram } from "@/components/WorkflowDiagram";
+import { ServicePackagesSection } from "@/components/ServicePackagesSection";
+import { InteractiveServiceShowcase } from "@/components/ServiceWorkflowDiagrams";
 
-export const metadata = pageMetadata(
-  "Software, SaaS, AI Automation, Managed IT & Technical Project Services",
-  "PK-TANK services: custom business software, SaaS application development, AI & workflow automation, managed IT support and technical project support.",
-  "/services",
-);
+export const metadata: Metadata = publicPageMetadata({
+  title: "Technology Services & Structured Packages",
+  description:
+    "Explore PK-TANK's visual service workflows and clearly structured offers: Technical Support Systems, Business Workflow Automation, Corporate Websites, and AI & IT Operations Support.",
+  alternates: { canonical: "/services" },
+});
 
-export default function ServicesPage() {
+const SERVICE_ICONS: Record<
+  string,
+  React.ComponentType<{ className?: string }>
+> = {
+  "technical-support-systems": Headphones,
+  "business-workflow-automation": Workflow,
+  "corporate-website-development": Globe,
+  "ai-it-operations-support": Cpu,
+};
+
+export default function ServicesOverviewPage() {
   return (
-    <main id="main-content">
-      <PageHero
-        eyebrow="Services"
-        title="Five core services across build, support and delivery."
-        description="Software, SaaS platforms and automation to build with. Managed IT and technical project support to run and deliver. One partner with a clear line of responsibility."
-        cta
-      />
-
-      {/* Keeps the former "Digital Business Systems" anchor working for existing links. */}
-      <section className="home-section" id="digital-business-systems">
-        <div className="shell">
-          <SectionHeading
-            variant="compact"
-            kicker="Service overview"
-            title="Find the right service at a glance."
-            description="Each card jumps to its details: what’s included, why it matters and when it is a good fit."
-          />
-          <ServiceGrid linkMode="anchor" />
+    <>
+      <section className="bg-navy-grid text-white py-14 sm:py-20 border-b border-white/10">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#2dd4bf]">
+            Technology Services &amp; Packages
+          </p>
+          <h1 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight max-w-3xl">
+            Practical Technology Services Designed for Everyday Operations
+          </h1>
+          <p className="mt-4 text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
+            Whether you need organized technical support workflows, custom
+            internal software, a credible corporate website, or remote AI and IT
+            operations assistance, every offer defines clear deliverables and
+            honest scope boundaries.
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <a
+              href="#packages"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#1d5fff] px-5 py-3 text-sm font-semibold text-white hover:bg-[#1448d6]"
+            >
+              View Structured Packages
+              <ArrowRight className="h-4 w-4" />
+            </a>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10"
+            >
+              Discuss Your Project
+            </Link>
+          </div>
         </div>
       </section>
 
-      <section className="service-details" aria-label="Service details">
-        {allServices.map((service) => {
-          const Icon = serviceIcons[service.id];
-          const fits = problems.filter((problem) => problem.serviceId === service.id);
-          return (
-            <article className="service-detail" id={service.id} key={service.id}>
-              <div className="shell service-detail-grid">
-                <div className="service-detail-intro">
-                  <div className="service-detail-meta">
-                    <span className="icon-tile"><Icon aria-hidden="true" size={20} /></span>
-                    <span>{service.number === "+" ? "Also available" : `Service ${service.number}`}</span>
+      {/* Visual Interactive Service Explanations */}
+      <section className="py-16 bg-[#f7f9fc] border-b border-[#dce5f0]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0a1d3a] mb-6">
+            How Each Service Works Visually
+          </h2>
+          <InteractiveServiceShowcase />
+        </div>
+      </section>
+
+      {/* Four Major Service Pillars */}
+      <section className="py-16 bg-white border-b border-[#dce5f0]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
+          <div className="max-w-2xl">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#0f766e]">
+              Dedicated Service Pillars
+            </p>
+            <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold text-[#0a1d3a]">
+              Deep-Dive Into Each Capability
+            </h2>
+          </div>
+
+          {SERVICES.map((service) => {
+            const Icon = SERVICE_ICONS[service.slug] || Workflow;
+            return (
+              <article
+                key={service.slug}
+                className="rounded-3xl border border-[#dce5f0] bg-white p-6 sm:p-8 shadow-sm hover:border-[#1d5fff] transition-colors"
+              >
+                <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+                  <div className="lg:col-span-5">
+                    <div className="flex items-center gap-3">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#eef4ff] text-[#1d5fff]">
+                        <Icon className="h-5 w-5" />
+                      </span>
+                      <span className="font-mono text-xs font-bold text-[#0f766e]">
+                        {service.code}
+                      </span>
+                    </div>
+                    <h3 className="mt-4 text-2xl font-extrabold text-[#0a1d3a]">
+                      {service.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
+                      {service.summary}
+                    </p>
+                    <p className="mt-3 text-xs text-slate-500 leading-relaxed">
+                      {service.deliveryModeNote}
+                    </p>
+                    <div className="mt-6 flex flex-wrap gap-3">
+                      <Link
+                        href={`/services/${service.slug}`}
+                        className="inline-flex items-center gap-2 rounded-xl bg-[#0a1d3a] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#10294e]"
+                      >
+                        Full Service Details
+                        <ArrowRight className="h-4 w-4" />
+                      </Link>
+                      <Link
+                        href={`/contact?service=${encodeURIComponent(service.inquiryService)}`}
+                        className="inline-flex items-center gap-2 rounded-xl border border-[#c3d2e4] px-4 py-2.5 text-sm font-semibold text-[#0a1d3a] hover:border-[#1d5fff] hover:text-[#1d5fff]"
+                      >
+                        Discuss Your Project
+                      </Link>
+                    </div>
                   </div>
-                  <h2>{service.title}</h2>
-                  <p className="service-lead">{service.summary}</p>
-                  <div className="service-outcome">
-                    <span>Why it matters</span>
-                    <p>{service.outcome}</p>
-                  </div>
-                  <Link className="button button-small" href={`/contact?service=${encodeURIComponent(service.contactService)}`}>
-                    Discuss this service <ArrowRight aria-hidden="true" size={16} />
-                  </Link>
-                </div>
-                <div className="service-detail-body">
-                  <p className="service-detail-label">What’s included</p>
-                  <ul className="service-items">
-                    {service.items.map((item) => <li key={item}><Check aria-hidden="true" size={16} />{item}</li>)}
-                  </ul>
-                  {fits.length ? (
-                    <>
-                      <p className="service-detail-label">A good fit when</p>
-                      <ul className="service-fit">
-                        {fits.map((problem) => (
-                          <li key={problem.title}>
-                            <CircleAlert aria-hidden="true" size={16} />
-                            <p><strong>{problem.title}.</strong> {problem.symptom}</p>
+
+                  <div className="lg:col-span-7 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <div className="rounded-2xl bg-[#f7f9fc] border border-[#eef3f9] p-5">
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+                        Target Customers
+                      </h4>
+                      <ul className="space-y-2 text-sm text-slate-700">
+                        {service.targetCustomers.map((c) => (
+                          <li key={c} className="flex items-start gap-2">
+                            <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#1d5fff] shrink-0" />
+                            <span>{c}</span>
                           </li>
                         ))}
                       </ul>
-                    </>
-                  ) : null}
-                  {service.id === "technical-project-support" ? (
-                    <div className="notice-card">
-                      <ShieldCheck aria-hidden="true" />
-                      <p><strong>Scope notice</strong> Regulated or safety-critical final design and sign-off must be performed by appropriately qualified or licensed professionals where required.</p>
                     </div>
-                  ) : null}
-                  {service.id === "business-enablement" ? (
-                    <p className="scope-note">Proposal and tender-document support is organizational and commercial assistance. It is not legal advice and does not guarantee tender or sales success.</p>
-                  ) : null}
+
+                    <div className="rounded-2xl bg-[#f7f9fc] border border-[#eef3f9] p-5">
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+                        Core Deliverables
+                      </h4>
+                      <ul className="space-y-2 text-sm text-slate-700">
+                        {service.deliverables.slice(0, 4).map((d) => (
+                          <li key={d} className="flex items-start gap-2">
+                            <CheckCircle2 className="h-4 w-4 text-[#0d9488] shrink-0 mt-0.5" />
+                            <span>{d}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </article>
-          );
-        })}
+              </article>
+            );
+          })}
+        </div>
       </section>
-      <CtaBand />
-    </main>
+
+      {/* Full Structured Service Packages (All 7 Points Expanded) */}
+      <section className="py-16 bg-[#f7f9fc] border-b border-[#dce5f0]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <ServicePackagesSection compact={false} />
+        </div>
+      </section>
+
+      {/* Process */}
+      <section className="py-16 bg-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="text-2xl font-extrabold text-[#0a1d3a] mb-8">
+            Our Five-Step Engagement Process
+          </h2>
+          <WorkflowDiagram />
+        </div>
+      </section>
+    </>
   );
 }
