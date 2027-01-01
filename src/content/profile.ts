@@ -54,7 +54,7 @@ export const PROFESSIONAL_PROFILE = {
   linkedinUrl: "https://www.linkedin.com/in/prasun-samadder/",
   githubUrl: "",
   summary:
-    "IT Service Engineer at Excel Technologies with hands-on device and network troubleshooting, RMA coordination, customer communication and technical escalation experience. Founder of PK-TANK, building AI-assisted support and business workflow prototypes. Open to remote full-time and contract opportunities.",
+    "IT Service Engineer at Excel Technologies with hands-on device and network troubleshooting, RMA coordination, customer communication and technical escalation experience. Founder of PK-TANK, directing AI-assisted support projects, websites and a reported operational ISP ERP implementation. Open to remote full-time and contract opportunities.",
   verifiedFocusAreas: [
     "AI-assisted Next.js, React, and TypeScript prototyping",
     "Supabase, relational workflow design and structured data exposure",
@@ -113,6 +113,7 @@ export const PROFESSIONAL_PROFILE = {
         "Experienced translating technical issues into plain language for business users",
       ],
       relatedProjectSlugs: [
+        "tmt-erp",
         "ai-technical-support-platform",
         "hr-management-platform",
         "tailoring-business-management-system",
@@ -217,6 +218,9 @@ export const PROFESSIONAL_PROFILE = {
         "Applied technical SEO, security headers, and clean component architecture",
       ],
       relatedProjectSlugs: [
+        "stlogybd",
+        "think-tank",
+        "moner-kotha",
         "pk-tank-business-website",
         "tailoring-business-management-system",
         "ai-technical-support-platform",

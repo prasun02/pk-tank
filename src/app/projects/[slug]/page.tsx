@@ -15,6 +15,7 @@ import { PROJECTS, getProjectBySlug } from "@/content/projects";
 import { SITE_CONFIG } from "@/content/site";
 import { StatusBadge } from "@/components/StatusBadge";
 import { ScreenshotGallery } from "@/components/ScreenshotGallery";
+import { BandwidthWorkflow } from "@/components/PortfolioSpotlight";
 import { ProjectCard } from "@/components/ProjectCard";
 
 export function generateStaticParams() {
@@ -140,7 +141,7 @@ export default async function ProjectCaseStudyPage({
                   interactive viewer.
                 </p>
               </div>
-              <a
+              {project.verifiedSource ? <a
                 href={project.verifiedSource}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -148,7 +149,7 @@ export default async function ProjectCaseStudyPage({
               >
                 Verified reference source
                 <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
+              </a> : <span className="text-xs text-slate-600 max-w-sm">{project.evidenceNote}</span>}
             </div>
             <ScreenshotGallery
               screenshots={project.screenshots}
@@ -157,6 +158,8 @@ export default async function ProjectCaseStudyPage({
           </div>
         </section>
       )}
+
+      {project.slug === "tmt-erp" && <section className="bg-[#f6f8fb] pb-10"><div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><BandwidthWorkflow/></div></section>}
 
       {/* Structured Case Study Content (All 12 Required Elements) */}
       <section className="py-14 bg-white">
@@ -346,9 +349,9 @@ export default async function ProjectCaseStudyPage({
 
               <div className="pt-4 border-t border-[#dbe4f0]">
                 <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                  Verified Reference
+                  Evidence &amp; project reference
                 </p>
-                <a
+                {project.verifiedSource ? <a
                   href={project.verifiedSource}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -356,7 +359,7 @@ export default async function ProjectCaseStudyPage({
                 >
                   {project.verifiedSource}
                   <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
-                </a>
+                </a> : <p className="mt-2 text-xs leading-relaxed text-slate-600">{project.evidenceNote}</p>}
               </div>
             </div>
 

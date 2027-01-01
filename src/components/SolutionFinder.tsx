@@ -38,6 +38,7 @@ interface ChallengeOption {
 }
 
 const CHALLENGES: ChallengeOption[] = [
+  { id: "isp-bandwidth", label: "Manage ISP bandwidth", shortDesc: "Purchased capacity, allocations and billing workflows", icon: BarChart3, recommendedService: { title: "ISP ERP & Business Workflow Automation", slug: "business-workflow-automation", inquiryParam: "Business Workflow Automation" }, practicalBenefits: ["Track purchased bandwidth and allocations in a common workflow", "Understand assigned and available capacity", "Connect operational planning with commercial records"], projectSlug: "tmt-erp", ctaLabel: "Discuss ISP Requirements" },
   {
     id: "manual-work",
     label: "Too much manual work",
@@ -93,7 +94,7 @@ const CHALLENGES: ChallengeOption[] = [
       "Deliver fast, accessible performance on mobile, tablet, and desktop",
       "Capture and qualify incoming leads with spam-protected inquiry forms",
     ],
-    projectSlug: "pk-tank-business-website",
+    projectSlug: "stlogybd",
     ctaLabel: "Discuss Your Project",
   },
   {
@@ -111,7 +112,7 @@ const CHALLENGES: ChallengeOption[] = [
       "Spot overdue tasks and approval bottlenecks immediately on one dashboard",
       "Generate clear operational summaries without chasing manual chat updates",
     ],
-    projectSlug: "hr-management-platform",
+    projectSlug: "tmt-erp",
     ctaLabel: "Request a Demo",
   },
   {

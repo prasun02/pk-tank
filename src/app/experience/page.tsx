@@ -15,6 +15,7 @@ import {
   Mail,
 } from "lucide-react";
 import { PROFESSIONAL_PROFILE } from "@/content/profile";
+import { PortfolioSpotlight } from "@/components/PortfolioSpotlight";
 import { CareerTrackSelector } from "@/components/CareerTrackSelector";
 
 export const metadata: Metadata = publicPageMetadata({
@@ -142,6 +143,8 @@ export default function ExperiencePage() {
           </div>
         </div>
       </section>
+
+      <PortfolioSpotlight recruiter />
 
       <section id="career-history" className="scroll-mt-24 py-14 sm:py-18 bg-white border-b border-[#dbe4f0]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

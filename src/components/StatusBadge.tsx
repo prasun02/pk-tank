@@ -1,6 +1,7 @@
 import type { ProjectStatus } from "@/content/projects";
 
 const STATUS_STYLES: Record<ProjectStatus, string> = {
+  "Operational (owner reported)": "bg-emerald-50 text-emerald-800 border-emerald-200",
   Live: "bg-emerald-50 text-emerald-800 border-emerald-200",
   Prototype: "bg-[#f0fdfa] text-[#0f766e] border-[#99f6e4]",
   Demonstration: "bg-[#eef4ff] text-[#1448d6] border-[#bfdbfe]",
@@ -10,6 +11,7 @@ const STATUS_STYLES: Record<ProjectStatus, string> = {
 };
 
 const DARK_STATUS_STYLES: Record<ProjectStatus, string> = {
+  "Operational (owner reported)": "bg-emerald-500/15 text-emerald-300 border-emerald-400/30",
   Live: "bg-emerald-500/15 text-emerald-300 border-emerald-400/30",
   Prototype: "bg-teal-500/15 text-teal-200 border-teal-400/30",
   Demonstration: "bg-blue-500/15 text-blue-200 border-blue-400/30",

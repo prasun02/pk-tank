@@ -6,6 +6,7 @@ export type ProjectCategory =
   | "Creative & Media Technology";
 
 export type ProjectStatus =
+  | "Operational (owner reported)"
   | "Live"
   | "Prototype"
   | "Demonstration"
@@ -32,6 +33,7 @@ export interface ProjectEntry {
   featured: boolean;
   heroShowcase: boolean;
   verifiedSource: string;
+  evidenceNote?: string;
   summary: string;
   overview: string;
   businessProblem: string;
@@ -61,11 +63,261 @@ export const PROJECT_CATEGORIES: ProjectCategory[] = [
 
 /**
  * Structured Project & Case-Study Registry.
- * All entries below are strictly verified from https://pk-tank.com.
+ * Existing public project references and new owner-supplied screenshot evidence are distinguished.
  * Additional verified entries (e.g., from https://prasun.pk-tank.com once publicly exported)
  * can be appended directly to this array with local screenshots under /assets/projects/<slug>/.
  */
 export const PROJECTS: ProjectEntry[] = [
+{
+  "slug": "tmt-erp",
+  "title": "TMT-ERP — ISP Operations & Bandwidth Allocation",
+  "shortTitle": "ISP ERP",
+  "category": "ERP & Business Software",
+  "serviceCategory": "Business Workflow & Automation",
+  "serviceSlug": "business-workflow-automation",
+  "status": "Operational (owner reported)",
+  "featured": true,
+  "heroShowcase": true,
+  "verifiedSource": "",
+  "evidenceNote": "Operational status reported by the project owner. Public evidence is a set of supplied interface captures; no independent production or security audit.",
+  "summary": "An operational ERP for The Matrix Technology, reported by its builder, with bandwidth allocation integrated alongside commercial, finance, inventory, HR and approval workflows.",
+  "overview": "Designed around the requirements of an ISP business. The distinctive integration is a dedicated Bandwidth module for allocation of purchased capacity alongside business operations. Prasun reports that the system is fully operational; public screenshots include a local-edition interface and authentication screens, not access to the live production environment.",
+  "businessProblem": "ISPs need to connect bandwidth capacity planning and allocation with purchases, customer billing, collections, branch operations and management reporting instead of maintaining isolated spreadsheets.",
+  "roleAndResponsibilities": "Led business requirements, ISP workflow and accounting-rule design, interface review, implementation and workflow validation.",
+  "solutionApproach": "Bring bandwidth purchase and allocation into the same business-system scope as sales, invoicing, collections and operational records. The workflow below explains the domain model conceptually, not a measured live network or verified automatic integration.",
+  "systemWorkflow": [
+    "Record purchased bandwidth and link capacity",
+    "Define bandwidth packages and allocate capacity to destinations or customers",
+    "Review available versus allocated capacity",
+    "Coordinate commercial billing, inventory, approvals and reports"
+  ],
+  "technologies": [
+    "ISP bandwidth allocation",
+    "ERP workflow design",
+    "Business systems implementation and validation",
+    "Business and accounting rules"
+  ],
+  "features": [
+    "Dedicated bandwidth packages, purchases and allocation module",
+    "Sales, invoicing, billing and collection workflows",
+    "Accounts, inventory, purchase and expense modules",
+    "Contacts, HR, approvals and operational reports",
+    "Sign-in and second-step verification screens"
+  ],
+  "screenshots": [
+    {
+      "src": "/assets/pk-tank/projects/tmt-erp/operations-home.webp",
+      "title": "ERP operations overview",
+      "caption": "Module launcher for Accounts, Sales, Invoicing, Inventory, Purchase, Expenses, HR, Bandwidth, Approvals and Reports.",
+      "alt": "ERP operations overview — Module launcher for Accounts, Sales, Invoicing, Inventory, Purchase, Expenses, HR, Bandwidth, Approvals and Reports.",
+      "sourceUrl": "/assets/pk-tank/projects/tmt-erp/operations-home.webp"
+    },
+    {
+      "src": "/assets/pk-tank/projects/tmt-erp/sign-in.webp",
+      "title": "ERP sign-in",
+      "caption": "The Matrix Technology sign-in screen; no credentials displayed.",
+      "alt": "ERP sign-in — The Matrix Technology sign-in screen; no credentials displayed.",
+      "sourceUrl": "/assets/pk-tank/projects/tmt-erp/sign-in.webp"
+    },
+    {
+      "src": "/assets/pk-tank/projects/tmt-erp/verification.webp",
+      "title": "Second-step verification screen",
+      "caption": "Verification-code interface. This screenshot does not establish the effectiveness of the security implementation.",
+      "alt": "Second-step verification screen — Verification-code interface. This screenshot does not establish the effectiveness of the security implementation.",
+      "sourceUrl": "/assets/pk-tank/projects/tmt-erp/verification.webp"
+    }
+  ],
+  "challengesAndLessons": [
+    "Model capacity separately from usage and keep allocation relationships explicit.",
+    "Align the commercial workflow with operational records while preserving permissions and privacy."
+  ],
+  "qualitativeOutcome": "Owner reports full operational use. Supplied screens demonstrate module structure; no client metrics, live financial records, independent security test or actual bandwidth allocation screen was supplied.",
+  "potentialCustomOutcomes": [
+    "See purchased and allocated bandwidth in one operational view.",
+    "Reduce duplicate administrative records and make commercial workflows easier to follow.",
+    "Plan custom ISP integrations based on your actual capacity and billing arrangements."
+  ],
+  "relatedSlugs": [
+    "csp-requisition-stock-workflow",
+    "hr-management-platform",
+    "network-device-troubleshooting"
+  ]
+},
+{
+  "slug": "stlogybd",
+  "title": "STLOGYBD — System Technology Corporate Website",
+  "shortTitle": "STLOGYBD",
+  "category": "Websites & Digital Platforms",
+  "serviceCategory": "Corporate Website Development",
+  "serviceSlug": "corporate-website-development",
+  "status": "Availability Unverified",
+  "featured": true,
+  "heroShowcase": true,
+  "verifiedSource": "",
+  "evidenceNote": "Screenshots supplied by Prasun Samadder; project scope and status are based on his account and available interface evidence.",
+  "summary": "A corporate website presenting technology, connectivity, global IT services and apparel sourcing with structured B2B navigation and inquiry paths.",
+  "overview": "The supplied screenshot captures System Technology’s corporate homepage, its service navigation and a clear contact action. The project is presented as a web design and implementation example.",
+  "businessProblem": "B2B visitors need to understand a company’s service areas quickly and find the right contact route.",
+  "roleAndResponsibilities": "Website layout, information architecture, brand presentation and AI-assisted development iteration.",
+  "solutionApproach": "Structure the homepage around the company’s services, segment navigation, case studies, company information and clearly visible inquiry actions.",
+  "systemWorkflow": [
+    "Understand the business offering",
+    "Explore IT services or sourcing",
+    "Inspect case studies and company information",
+    "Start a business inquiry"
+  ],
+  "technologies": [
+    "Corporate web design",
+    "B2B information architecture",
+    "Responsive UI direction"
+  ],
+  "features": [
+    "Distinctive corporate visual identity",
+    "Technology and sourcing service navigation",
+    "Clear business inquiry CTA",
+    "Structured company and case-study sections"
+  ],
+  "screenshots": [
+    {
+      "src": "/assets/pk-tank/projects/stlogybd/corporate-home.webp",
+      "title": "System Technology homepage",
+      "caption": "Corporate presentation of IT services, connectivity and apparel sourcing. The image depicts the website, not independently verified business metrics.",
+      "alt": "System Technology homepage — Corporate presentation of IT services, connectivity and apparel sourcing. The image depicts the website, not independently verified business metrics.",
+      "sourceUrl": "/assets/pk-tank/projects/stlogybd/corporate-home.webp"
+    }
+  ],
+  "challengesAndLessons": [
+    "Make diverse services understandable without overwhelming the homepage.",
+    "Keep company claims separate from design evidence and conversion metrics."
+  ],
+  "qualitativeOutcome": "The screenshot is owner-supplied. The current hosting and inquiry-delivery behavior have not been independently verified.",
+  "potentialCustomOutcomes": [
+    "Present complex B2B offerings in a clear, branded website.",
+    "Improve the path from service discovery to a business inquiry."
+  ],
+  "relatedSlugs": [
+    "pk-tank-business-website",
+    "think-tank",
+    "moner-kotha"
+  ]
+},
+{
+  "slug": "think-tank",
+  "title": "Think Tank — Global Ideas & Publishing Forum",
+  "shortTitle": "Think Tank",
+  "category": "Websites & Digital Platforms",
+  "serviceCategory": "Corporate Website Development",
+  "serviceSlug": "corporate-website-development",
+  "status": "Private Preview",
+  "featured": true,
+  "heroShowcase": false,
+  "verifiedSource": "",
+  "evidenceNote": "Screenshots supplied by Prasun Samadder; project scope and status are based on his account and available interface evidence.",
+  "summary": "An editorial web platform for sharing ideas, research questions and public perspectives, with a structured reader and contributor journey.",
+  "overview": "Designed as a global forum for ideas. The supplied homepage shows editorial typography, featured perspectives, topic navigation, and a write-a-thought entry point.",
+  "businessProblem": "People need a thoughtful space to share arguments and practical ideas with clear context and a readable presentation.",
+  "roleAndResponsibilities": "Product concept, editorial UX direction and AI-assisted web development.",
+  "solutionApproach": "Create a publication-first interface with clear reading and submission paths, featured content and moderation expectations.",
+  "systemWorkflow": [
+    "Discover featured perspectives",
+    "Browse topics and read ideas",
+    "Open the contribution flow",
+    "Review content before public display"
+  ],
+  "technologies": [
+    "Publication UX",
+    "Content architecture",
+    "Responsive web design"
+  ],
+  "features": [
+    "Editorial home and featured perspectives",
+    "Topic navigation and reading journey",
+    "Write-a-thought call to action",
+    "Visible moderation and editorial-context guidance"
+  ],
+  "screenshots": [
+    {
+      "src": "/assets/pk-tank/projects/think-tank/editorial-home.webp",
+      "title": "Global ideas forum",
+      "caption": "Editorial homepage with featured perspectives, explore ideas and write-a-thought actions.",
+      "alt": "Global ideas forum — Editorial homepage with featured perspectives, explore ideas and write-a-thought actions.",
+      "sourceUrl": "/assets/pk-tank/projects/think-tank/editorial-home.webp"
+    }
+  ],
+  "challengesAndLessons": [
+    "Separate editorial design from verified news reporting.",
+    "Make submission and review expectations clear."
+  ],
+  "qualitativeOutcome": "Homepage evidence is supplied; hosting audience is restricted in the connected Site. Submission and moderation behavior were not tested here.",
+  "potentialCustomOutcomes": [
+    "Create a readable brand publication or community portal.",
+    "Design a structured, review-aware publishing journey."
+  ],
+  "relatedSlugs": [
+    "moner-kotha",
+    "stlogybd",
+    "pk-tank-business-website"
+  ]
+},
+{
+  "slug": "moner-kotha",
+  "title": "Moner Kotha — Bengali Multimedia Storytelling",
+  "shortTitle": "Moner Kotha",
+  "category": "Websites & Digital Platforms",
+  "serviceCategory": "Corporate Website Development",
+  "serviceSlug": "corporate-website-development",
+  "status": "Live",
+  "featured": true,
+  "heroShowcase": false,
+  "verifiedSource": "",
+  "evidenceNote": "Screenshots supplied by Prasun Samadder; project scope and status are based on his account and available interface evidence.",
+  "summary": "A Bangla-first storytelling platform designed for thoughts, experiences and creative expression through writing, voice or video.",
+  "overview": "The supplied homepage shows a distinctive green-and-cream editorial identity, Bengali typography and clear contribution modes. The connected Site is publicly published at monerkatha.com.",
+  "businessProblem": "People may prefer to express a thought by writing, speaking, or showing a video, with a simple and culturally familiar interface.",
+  "roleAndResponsibilities": "Product direction, Bangla-first UX and AI-assisted website development.",
+  "solutionApproach": "Use a prominent expression CTA, clear media choices, browsing categories and accessible typography to make participation intuitive.",
+  "systemWorkflow": [
+    "Choose to write, speak or show",
+    "Open the contribution experience",
+    "Explore categories and related content",
+    "Read or listen to shared expressions"
+  ],
+  "technologies": [
+    "Bangla-first UX",
+    "Content platform",
+    "Responsive web experience"
+  ],
+  "features": [
+    "Distinctive Bengali editorial identity",
+    "Writing, voice and video contribution entry points shown in UI",
+    "Content categories and reader navigation",
+    "Language-switch and publishing controls shown in homepage"
+  ],
+  "screenshots": [
+    {
+      "src": "/assets/pk-tank/projects/moner-kotha/bangla-home.webp",
+      "title": "Bangla-first storytelling experience",
+      "caption": "Homepage presenting writing, voice and video contribution paths in a warm Bengali editorial design.",
+      "alt": "Bangla-first storytelling experience — Homepage presenting writing, voice and video contribution paths in a warm Bengali editorial design.",
+      "sourceUrl": "/assets/pk-tank/projects/moner-kotha/bangla-home.webp"
+    }
+  ],
+  "challengesAndLessons": [
+    "Design language and contribution choices around the audience.",
+    "Treat moderation and media handling as separate verification work."
+  ],
+  "qualitativeOutcome": "Public Site publication is confirmed in the linked account; the screenshot demonstrates its interface. Media upload, moderation and submission functionality were not independently tested in this update.",
+  "potentialCustomOutcomes": [
+    "Build a multilingual community or editorial website.",
+    "Design a clear multimodal contribution journey."
+  ],
+  "relatedSlugs": [
+    "think-tank",
+    "stlogybd",
+    "pk-tank-business-website"
+  ],
+  "liveUrl": "https://monerkatha.com"
+},
   {
     slug: "ai-technical-support-platform",
     title: "AI Technical Support Platform",
@@ -248,7 +500,7 @@ export const PROJECTS: ProjectEntry[] = [
     serviceSlug: "business-workflow-automation",
     status: "Demonstration",
     featured: true,
-    heroShowcase: true,
+    heroShowcase: false,
     verifiedSource:
       "https://pk-tank.com/work/tailoring-business-management-system",
     summary:
@@ -335,7 +587,7 @@ export const PROJECTS: ProjectEntry[] = [
     serviceSlug: "business-workflow-automation",
     status: "Demonstration",
     featured: true,
-    heroShowcase: true,
+    heroShowcase: false,
     verifiedSource: "https://pk-tank.com/work/hr-management-platform",
     summary:
       "A focused HR workspace demonstration for employee directories, attendance monitoring, device enrollment, leave workflows, and management summaries.",

@@ -8,7 +8,7 @@ import {
 import { getLeadRepository } from "@/lib/db";
 import { sendInquiryEmailNotification } from "@/lib/email";
 
-export async function POST(request: Request) {
+async function saveInquiry(request: Request) {
   try {
     const ip = getClientIp(request);
     const rate = checkRateLimit(`inquiry:${ip}`, 8, 10 * 60 * 1000);
@@ -121,4 +121,34 @@ export async function POST(request: Request) {
       { status: 500 }
     );
   }
+}
+
+// Both owned websites use this private lead intake. No cross-origin admin access.
+const PORTFOLIO_ORIGIN = "https://prasun.pk-tank.com";
+const OWNED_ORIGINS = new Set([PORTFOLIO_ORIGIN,"https://pk-tank.com","https://www.pk-tank.com"]);
+function isAllowedOrigin(request: Request) {
+  const origin = request.headers.get("origin");
+  return !origin || OWNED_ORIGINS.has(origin) || origin === new URL(request.url).origin;
+}
+function withCors(request: Request, response: Response) {
+  if (request.headers.get("origin") === PORTFOLIO_ORIGIN) {
+    response.headers.set("Access-Control-Allow-Origin", PORTFOLIO_ORIGIN);
+    response.headers.set("Vary", "Origin");
+  }
+  response.headers.set("Cache-Control", "no-store");
+  return response;
+}
+export async function OPTIONS(request: Request) {
+  if (request.headers.get("origin") !== PORTFOLIO_ORIGIN) return new Response(null,{status:403});
+  return withCors(request,new Response(null,{status:204,headers:{
+    "Access-Control-Allow-Methods":"POST, OPTIONS",
+    "Access-Control-Allow-Headers":"Content-Type",
+    "Access-Control-Max-Age":"600",
+  }}));
+}
+export async function POST(request: Request) {
+  if (!isAllowedOrigin(request)) return NextResponse.json({error:"Origin not allowed."},{status:403});
+  const length=Number(request.headers.get("content-length")||0);
+  if (length>24000) return withCors(request,NextResponse.json({error:"Request too large."},{status:413}));
+  return withCors(request,await saveInquiry(request));
 }

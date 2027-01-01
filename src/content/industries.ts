@@ -94,10 +94,11 @@ export const INDUSTRIES: IndustrySolution[] = [
     badge: "INDUSTRY 02",
     title: "Internet Service Providers",
     headline:
-      "Streamline Internal Requisitions, Support Coordination, and Operational Reporting for ISPs",
+      "Connect bandwidth allocation, billing and business operations for ISPs",
     summary:
-      "Give growing ISPs structured internal workflows for stock requisitions, field equipment tracking, customer troubleshooting documentation, and daily operational reporting.",
+      "Bring bandwidth purchases and allocations into your business workflow alongside billing, collections, stock, approvals and support coordination.",
     painPoints: [
+      { title: "Disconnected bandwidth capacity records", detail: "Purchased links, packages and allocated bandwidth can be difficult to reconcile when tracked separately from commercial operations." },
       {
         title: "Manual operational and field workflows",
         detail:
@@ -120,6 +121,7 @@ export const INDUSTRIES: IndustrySolution[] = [
       },
     ],
     practicalSolutions: [
+      { title: "ISP ERP & Bandwidth Allocation", detail: "Map purchased capacity and allocation to a structured ERP workflow. Explore the TMT-ERP case study for owner-reported operational scope." },
       {
         title: "Requisition & Stock Movement Tracking",
         detail:
@@ -147,6 +149,7 @@ export const INDUSTRIES: IndustrySolution[] = [
       "ai-it-operations-support",
     ],
     relevantProjectSlugs: [
+      "tmt-erp",
       "csp-requisition-stock-workflow",
       "ai-technical-support-platform",
       "hr-management-platform",

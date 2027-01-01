@@ -62,3 +62,11 @@ The platform is architected so additional verified assets can be dropped in with
 - `public/assets/projects/<slug>/` — Drop additional project screenshots or MP4 demo videos here and add a structured project record in `src/content/projects.ts`.
 - `public/assets/certificates/` — Drop verified certificate images/badges here and add entries to `src/content/profile.ts`.
 - `public/assets/profile/` — Drop verified portrait photo here and set `photoPath` in `src/content/profile.ts`.
+
+## Owner-supplied interface evidence (2027-01-01 portfolio update)
+
+- TMT-ERP: operations-home.webp, sign-in.webp, verification.webp (owner-reported operational).
+- STLOGYBD: corporate-home.webp (hosting not independently confirmed).
+- Think Tank: editorial-home.webp (restricted-access published Site).
+- Moner Kotha: bangla-home.webp (publicly published Site).
+- Files are stored under public/assets/pk-tank/projects/<slug>/ and sourced from supplied screenshots. Screens including individual records, salaries, account identifiers and duplicate captures were not packaged. The bandwidth allocation process diagram and example values are clearly illustrative, not a real screenshot or actual system data.
