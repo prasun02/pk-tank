@@ -31,7 +31,7 @@ export default function PrivacyPage() {
             </h2>
             <p className="mt-2">
               When you submit a client inquiry, workflow review request, remote
-              role inquiry, or referral partnership form on {SITE_CONFIG.brandName},
+              role inquiry, or referral partnership form on {SITE_CONFIG.brandName} or the linked Prasun Samadder portfolio,
               we collect only the fields you voluntarily submit: your name,
               email address, optional company or organization name, country,
               service or partnership category, preferred contact channel,

@@ -29,7 +29,7 @@ export function ProjectCard({ project }: { project: ProjectEntry }) {
               {project.category}
             </span>
             <span className="text-[11px] text-slate-400">
-              Verified Experience Record
+              Project experience record
             </span>
           </div>
         )}

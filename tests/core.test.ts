@@ -259,3 +259,20 @@ test("recruiter profile has public CV, history and education, and website exampl
     for (const slug of service.relatedProjectSlugs) assert.ok(PROJECTS.some(p => p.slug === slug), `Unknown project ${slug}`);
   }
 });
+
+test("new portfolio records identify ERP scope, source provenance, and safe screenshot filenames", () => {
+  const erp = PROJECTS.find(p => p.slug === "tmt-erp");
+  assert.ok(erp);
+  assert.equal(erp.status, "Operational (owner reported)");
+  assert.ok(erp.features.some(s => s.toLowerCase().includes("bandwidth")));
+  assert.equal(erp.verifiedSource, "");
+  assert.ok(erp.evidenceNote?.includes("owner"));
+  assert.equal(erp.screenshots.length, 3);
+  assert.deepEqual(erp.screenshots.map(s => s.src.split("/").at(-1)), ["operations-home.webp", "sign-in.webp", "verification.webp"]);
+  for (const slug of ["stlogybd", "think-tank", "moner-kotha"]) {
+    const entry = PROJECTS.find(p => p.slug === slug);
+    assert.ok(entry?.screenshots.length);
+    assert.ok(entry?.evidenceNote);
+  }
+  assert.ok(INDUSTRIES.find(x => x.slug === "internet-service-providers")?.relevantProjectSlugs.includes("tmt-erp"));
+});

@@ -146,6 +146,7 @@ export const SERVICES: ServiceDefinition[] = [
       "Deployment setup, user documentation, and team training session",
     ],
     relatedProjectSlugs: [
+      "tmt-erp",
       "csp-requisition-stock-workflow",
       "tailoring-business-management-system",
       "hr-management-platform",
@@ -219,6 +220,9 @@ export const SERVICES: ServiceDefinition[] = [
       "Deployment handover with domain/SSL verification and maintenance guide",
     ],
     relatedProjectSlugs: [
+      "stlogybd",
+      "think-tank",
+      "moner-kotha",
       "pk-tank-business-website",
       "business-research-proposals",
     ],

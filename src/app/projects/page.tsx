@@ -21,12 +21,10 @@ export default function ProjectsPage() {
             Portfolio &amp; Case Studies
           </p>
           <h1 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight max-w-3xl">
-            Authentic Work, Honest Project Statuses
+            Explore Real Work & Project Evidence
           </h1>
           <p className="mt-4 text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
-            Every entry below is labeled with its actual status — Prototype,
-            Demonstration, or Previously Deployed — using authentic interface
-            screenshots collected from verified sources.
+            Explore operational work reported by the project owner, website builds, prototypes and engineering records. Each case explains the scope and the available evidence.
           </p>
         </div>
       </section>

@@ -1,3 +1,15 @@
+# Portfolio evidence update — 2027-01-01
+
+- Added four project case studies, 13 total; TMT-ERP is first in the feature showcase.
+- Added six privacy-screened owner-supplied interface images; excluded individual employee/customer records, financial details and duplicate captures.
+- TMT-ERP operational status is explicitly owner-reported. A conceptual bandwidth allocation workflow uses illustrative capacity values, not real client data.
+- Added a visual client-focused project spotlight, ISP-specific Solution Finder option, service/industry cross-links, and recruiter evidence section.
+- Existing inquiry/admin logic and database schema unchanged. No account credentials are needed for this update.
+- Verified TypeScript, lint, production build (51 generated pages), and 11 automated tests. Earlier local API tests are documented below; no live ERP production audit or production database check was performed as part of this update.
+- Existing project data and CV remain; owner should review all public screenshots, resume and business details before deployment.
+
+---
+
 # Release notes — 2027-01-01
 
 ## Completed
@@ -23,3 +35,6 @@
 - For scaling beyond a small site, use a shared persistent rate limiter; the current per-IP limiter is in memory.
 - Rotate any genuine secrets that may have been included in earlier archives or tracked in Git. A gitignore change does not erase earlier Git history.
 - No GitHub commit, push, production deployment, or external credential verification was performed as part of this release.
+
+## 2027-01-01 — Compact design and unified inquiry intake
+Updated project showcase and visual workflow animations; improved ERP contribution wording. Added scoped CORS for personal portfolio inquiries. Production deployment, Supabase configuration, and notification delivery still require owner's verification. See PUBLISH_UPDATE.md.

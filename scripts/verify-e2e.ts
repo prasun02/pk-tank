@@ -196,6 +196,28 @@ async function run() {
   assert.ok(logoutCookie.includes("Max-Age=0"), "Logout must expire cookie");
   console.log("PASS 8/8: Admin logout verified (Max-Age=0)");
 
+  // Also exercise recruiter, consultation and the portfolio's cross-origin intake.
+  const portfolioOrigin="https://prasun.pk-tank.com";
+  const preflight=await fetch(`${BASE}/api/inquiries`,{method:"OPTIONS",headers:{Origin:portfolioOrigin,"Access-Control-Request-Method":"POST","Access-Control-Request-Headers":"content-type"}});
+  assert.equal(preflight.status,204);
+  assert.equal(preflight.headers.get("access-control-allow-origin"),portfolioOrigin);
+  const rejected=await fetch(`${BASE}/api/inquiries`,{method:"OPTIONS",headers:{Origin:"https://untrusted.example"}});
+  assert.equal(rejected.status,403);
+  const extraReferences:string[]=[];
+  for (const kind of ["recruiter","consultation"] as const) {
+    const response=await fetch(`${BASE}/api/inquiries`,{
+      method:"POST",
+      headers:{"Content-Type":"application/json",...(kind==="recruiter"?{Origin:portfolioOrigin}:{})},
+      body:JSON.stringify({inquiryType:kind,fullName:"E2E Verify",email:"portfolio-test@example.invalid",country:"Bangladesh",serviceOfInterest:kind==="recruiter"?"Technical Support Systems":"Business Workflow Automation",projectDescription:"This is a synthetic test of the portfolio and consultation forms.",privacyConsent:true,sourcePage:kind==="recruiter"?portfolioOrigin+"/contact.html":"/consultation",websiteHoneypot:"",formStartedAt:Date.now()-3500})
+    });
+    assert.equal(response.status,201);
+    if(kind==="recruiter")assert.equal(response.headers.get("access-control-allow-origin"),portfolioOrigin);
+    const body=await response.json() as {ok:boolean;referenceCode:string};
+    assert.ok(body.ok && body.referenceCode.startsWith("PKT-"));
+    extraReferences.push(body.referenceCode);
+  }
+  console.log("PASS: Recruiter + consultation inquiries and restricted portfolio CORS verified.");
+
   // Cleanup synthetic test records from local SQLite DB
   const dbPath = path.resolve(process.env.VERIFY_SQLITE_PATH!);
   if (fs.existsSync(dbPath)) {
@@ -206,6 +228,11 @@ async function run() {
     db.prepare("DELETE FROM referral_inquiries WHERE reference_code = ?").run(
       refBody.referenceCode
     );
+    for(const reference of extraReferences){
+      const row=db.prepare("SELECT reference_code FROM inquiries WHERE reference_code = ?").get(reference);
+      assert.ok(row,"Portfolio/recruiter/consultation inquiry must persist");
+      db.prepare("DELETE FROM inquiries WHERE reference_code = ?").run(reference);
+    }
     db.close();
     console.log("Cleanup: Removed E2E test rows from local SQLite DB.");
   }

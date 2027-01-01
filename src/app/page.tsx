@@ -24,6 +24,7 @@ import { InteractiveServiceShowcase } from "@/components/ServiceWorkflowDiagrams
 import { BeforeAfterComparison } from "@/components/BeforeAfterComparison";
 import { EfficiencyCalculator } from "@/components/EfficiencyCalculator";
 import { ServicePackagesSection } from "@/components/ServicePackagesSection";
+import { PortfolioSpotlight } from "@/components/PortfolioSpotlight";
 import { WorkflowDiagram } from "@/components/WorkflowDiagram";
 
 export const metadata: Metadata = publicPageMetadata({
@@ -48,9 +49,9 @@ export default function HomePage() {
   return (
     <>
       {/* 1. BRIGHT, OUTCOME-FOCUSED SAAS HERO + INTERACTIVE AUTHENTIC SHOWCASE */}
-      <section className="bg-saas-hero border-b border-[#dce5f0]">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-18">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
+      <section className="bg-saas-hero home-hero-v6 border-b border-[#dce5f0]">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
             {/* Left Value Proposition */}
             <div className="lg:col-span-6">
               <div className="inline-flex items-center gap-2 rounded-full border border-[#99f6e4] bg-[#f0fdfa] px-3.5 py-1.5 text-xs font-bold text-[#0f766e]">
@@ -58,7 +59,7 @@ export default function HomePage() {
                 {SITE_CONFIG.positioning}
               </div>
 
-              <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-[#0a1d3a] sm:text-5xl leading-[1.1]">
+              <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-[#0a1d3a] sm:text-[2.8rem] lg:text-[3.15rem] leading-[1.1]">
                 Simplify Your Business.{" "}
                 <span className="text-[#1d5fff]">Automate Your Work.</span>{" "}
                 Grow with Technology.
@@ -128,15 +129,17 @@ export default function HomePage() {
         </div>
       </section>
 
+      <PortfolioSpotlight />
+
       {/* 2. INTERACTIVE SOLUTION FINDER */}
-      <section className="py-16 sm:py-20 bg-[#f7f9fc] border-b border-[#dce5f0]">
+      <section className="home-band-blue py-14 sm:py-18 border-b border-[#dce5f0]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SolutionFinder />
         </div>
       </section>
 
       {/* 3. GRAPHICAL SERVICE EXPLANATIONS (5 ORIGINAL VISUAL WORKFLOWS) */}
-      <section className="py-16 sm:py-20 bg-white border-b border-[#dce5f0]">
+      <section className="home-band-mint py-14 sm:py-18 border-b border-[#dce5f0]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between mb-8">
             <div className="max-w-2xl">
@@ -194,14 +197,14 @@ export default function HomePage() {
       </section>
 
       {/* 4. BEFORE & AFTER WORKFLOW VISUALIZATION */}
-      <section className="py-16 sm:py-20 bg-[#f7f9fc] border-b border-[#dce5f0]">
+      <section className="home-band-blue py-14 sm:py-18 border-b border-[#dce5f0]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <BeforeAfterComparison />
         </div>
       </section>
 
       {/* 5. INTERACTIVE BUSINESS EFFICIENCY CALCULATOR */}
-      <section className="py-16 sm:py-20 bg-white border-b border-[#dce5f0]">
+      <section className="home-band-lavender py-14 sm:py-18 border-b border-[#dce5f0]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <EfficiencyCalculator />
         </div>

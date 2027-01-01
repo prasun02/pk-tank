@@ -47,7 +47,7 @@ export function ServiceWorkflowDiagram({ type }: { type: ServiceDiagramKey }) {
     return (
       <div
         aria-label="Business Workflow Automation diagram: Manual forms, spreadsheets and approvals transform into a centralized digital workflow with dashboards and reporting"
-        className="rounded-2xl border border-[#dce5f0] bg-[#f7f9fc] p-5 sm:p-6"
+        className="workflow-visual rounded-2xl border border-[#cadbe9] p-5 sm:p-6"
       >
         <div className="flex items-center justify-between mb-4">
           <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0f766e]">
@@ -71,7 +71,7 @@ export function ServiceWorkflowDiagram({ type }: { type: ServiceDiagramKey }) {
             ].map((item) => (
               <div
                 key={item.label}
-                className="flex items-center gap-2.5 rounded-xl border border-amber-200/80 bg-white px-3 py-2.5 text-xs font-semibold text-slate-700 shadow-xs"
+                className="workflow-input flex items-center gap-2.5 rounded-xl border border-amber-200/80 bg-white px-3 py-2.5 text-xs font-semibold text-slate-700 shadow-xs"
               >
                 <item.icon className="h-4 w-4 text-amber-600 shrink-0" />
                 <span>{item.label}</span>
@@ -96,6 +96,7 @@ export function ServiceWorkflowDiagram({ type }: { type: ServiceDiagramKey }) {
                 strokeWidth="2.5"
                 className="animate-flow-dash"
               />
+              <circle cx="3" cy="12" r="2.7" fill="currentColor" className="workflow-packet" />
               <path
                 d="M27 6L35 12L27 18"
                 stroke="currentColor"
@@ -108,7 +109,7 @@ export function ServiceWorkflowDiagram({ type }: { type: ServiceDiagramKey }) {
 
           {/* Centralized Digital Workflow Hub */}
           <div className="md:col-span-3">
-            <div className="rounded-2xl border-2 border-[#1d5fff] bg-[#0a1d3a] p-4 text-white text-center shadow-md animate-pulse-node">
+            <div className="workflow-hub rounded-2xl border-2 border-[#1d5fff] bg-[#0a1d3a] p-4 text-white text-center shadow-md animate-pulse-node">
               <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-[#1d5fff] mb-2.5">
                 <Workflow className="h-5 w-5 text-white" />
               </div>
@@ -136,6 +137,7 @@ export function ServiceWorkflowDiagram({ type }: { type: ServiceDiagramKey }) {
                 strokeWidth="2.5"
                 className="animate-flow-dash"
               />
+              <circle cx="3" cy="12" r="2.7" fill="currentColor" className="workflow-packet" />
               <path
                 d="M27 6L35 12L27 18"
                 stroke="currentColor"
@@ -156,14 +158,14 @@ export function ServiceWorkflowDiagram({ type }: { type: ServiceDiagramKey }) {
                 <BarChart3 className="h-4 w-4 text-[#0d9488]" />
                 Live Operational Dashboards
               </div>
-              <div className="mt-2.5 flex items-end gap-1.5 h-8">
+              <div className="workflow-bars mt-2.5 flex items-end gap-1.5 h-8">
                 <span className="w-1/4 h-4 rounded-sm bg-[#dbe7ff]" />
                 <span className="w-1/4 h-6 rounded-sm bg-[#93c5fd]" />
                 <span className="w-1/4 h-5 rounded-sm bg-[#2dd4bf]" />
                 <span className="w-1/4 h-8 rounded-sm bg-[#1d5fff]" />
               </div>
             </div>
-            <div className="rounded-xl border border-[#99f6e4] bg-[#f0fdfa] px-3 py-2.5 text-xs font-semibold text-[#0f766e] flex items-center gap-2">
+            <div className="workflow-outcome rounded-xl border border-[#99f6e4] bg-[#f0fdfa] px-3 py-2.5 text-xs font-semibold text-[#0f766e] flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 shrink-0" />
               Instant Status &amp; Exportable Reports
             </div>
@@ -184,7 +186,7 @@ export function ServiceWorkflowDiagram({ type }: { type: ServiceDiagramKey }) {
     return (
       <div
         aria-label="Technical Support Systems diagram: Customer question flows through knowledge base, guided troubleshooting, human escalation, and resolution"
-        className="rounded-2xl border border-[#dce5f0] bg-[#f7f9fc] p-5 sm:p-6"
+        className="workflow-visual rounded-2xl border border-[#cadbe9] p-5 sm:p-6"
       >
         <div className="flex items-center justify-between mb-5">
           <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0f766e]">
@@ -242,7 +244,7 @@ export function ServiceWorkflowDiagram({ type }: { type: ServiceDiagramKey }) {
     return (
       <div
         aria-label="Business Management Software diagram: Customers, sales, inventory, billing, staff and reporting connected through one unified business system"
-        className="rounded-2xl border border-[#dce5f0] bg-[#f7f9fc] p-5 sm:p-6"
+        className="workflow-visual rounded-2xl border border-[#cadbe9] p-5 sm:p-6"
       >
         <div className="flex items-center justify-between mb-5">
           <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0f766e]">
@@ -308,7 +310,7 @@ export function ServiceWorkflowDiagram({ type }: { type: ServiceDiagramKey }) {
     return (
       <div
         aria-label="Corporate Website Development diagram: Visitors discover services, explore authentic work, build confidence, and submit inquiries"
-        className="rounded-2xl border border-[#dce5f0] bg-[#f7f9fc] p-5 sm:p-6"
+        className="workflow-visual rounded-2xl border border-[#cadbe9] p-5 sm:p-6"
       >
         <div className="rounded-xl border border-[#dce5f0] bg-white overflow-hidden shadow-xs">
           <div className="flex items-center justify-between border-b border-[#eef3f9] bg-[#0a1d3a] px-4 py-2 text-white">
@@ -365,7 +367,7 @@ export function ServiceWorkflowDiagram({ type }: { type: ServiceDiagramKey }) {
   return (
     <div
       aria-label="IT Operations Support diagram: Issue identification flows through diagnosis, recommendations, documentation, and follow-up"
-      className="rounded-2xl border border-[#dce5f0] bg-[#f7f9fc] p-5 sm:p-6"
+      className="workflow-visual rounded-2xl border border-[#cadbe9] p-5 sm:p-6"
     >
       <div className="flex items-center justify-between mb-5">
         <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0f766e]">
