@@ -1,21 +1,33 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <main id="main-content" className="not-found">
-      <div className="shell not-found-grid">
-        <div className="not-found-number" aria-hidden="true">404</div>
-        <div>
-          <p className="eyebrow"><span />Route not found</p>
-          <h1>This page is outside the system.</h1>
-          <p>The address may be outdated, incomplete or no longer available. Use the links below to return to a working route.</p>
-          <div className="hero-actions">
-            <Link className="button" href="/"><ArrowLeft aria-hidden="true" size={17} /> Back to home</Link>
-            <Link className="button button-secondary" href="/contact">Contact PK-TANK <ArrowRight aria-hidden="true" size={17} /></Link>
-          </div>
+    <section className="min-h-[65vh] flex items-center justify-center bg-[#f6f8fb] px-4 py-16">
+      <div className="max-w-md text-center">
+        <p className="font-mono text-sm font-bold text-[#0d9488]">404</p>
+        <h1 className="mt-2 text-3xl font-extrabold text-[#0a1d3a]">
+          Page Not Found
+        </h1>
+        <p className="mt-3 text-sm text-slate-600">
+          The page you are looking for does not exist or may have moved.
+        </p>
+        <div className="mt-6 flex justify-center gap-3">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#0a1d3a] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#1d5fff]"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Back to Home
+          </Link>
+          <Link
+            href="/contact"
+            className="inline-flex items-center rounded-lg border border-[#c6d3e3] bg-white px-5 py-2.5 text-sm font-semibold text-[#0a1d3a] hover:border-[#1d5fff]"
+          >
+            Contact PK-TANK
+          </Link>
         </div>
       </div>
-    </main>
+    </section>
   );
 }
